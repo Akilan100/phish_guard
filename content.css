@@ -15,8 +15,17 @@
   overflow-wrap: anywhere;
   word-break: break-word;
 }
-.pg-bubble .title {
+.pg-bubble .title,
+.pg-bubble .sub,
+.pg-bubble .u {
+  all: unset;
   display: block;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+}
+.pg-bubble .title {
+  font-size: 13px;
   font-weight: 700;
 }
 .pg-bubble .sub {

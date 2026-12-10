@@ -13,7 +13,11 @@
   const SUSPICIOUS_TLDS = new Set([
     "zip", "mov", "xyz", "top", "click", "tk", "ml", "ga", "cf", "gq", "icu", "cam",
   ]);
-  const DANGEROUS_SCHEMES = /^(javascript|data|vbscript):/i;
+  const DANGEROUS_SCHEMES = /^\s*(javascript|data|vbscript):/i;
+  const BRANDS = [
+    "paypal", "microsoft", "apple", "google", "amazon",
+    "facebook", "netflix", "instagram", "chase", "wellsfargo", "bankofamerica",
+  ];
 
   function isIP(h) {
     if (h.startsWith("[") && h.endsWith("]")) return true;
@@ -30,6 +34,8 @@
       const host = u.hostname.toLowerCase().replace(/\.$/, "");
       const labels = host.replace(/^www\./, "").split(".");
       const tld = labels[labels.length - 1] || "";
+      const regLen = /\.(co|com|org|net|gov|edu|ac)\.[a-z]{2}$/.test(host) ? 3 : 2;
+      const sub = labels.slice(0, Math.max(0, labels.length - regLen)).join(".");
       let s = 0;
       const r = [];
 
@@ -39,11 +45,12 @@
       if (/xn--/.test(host) || /[^\x00-\x7F]/.test(host)) { s += 40; r.push("punycode_or_unicode"); }
       if (u.protocol === "http:") { s += 15; r.push("insecure_http"); }
       if (SUSPICIOUS_TLDS.has(tld)) { s += 20; r.push("suspicious_tld"); }
-      if (/(paypa1|micr0soft|micros0ft|app1e|g00gle|goog1e|amaz0n)/.test(host)) { s += 40; r.push("lookalike_domain"); }
+      if (/(paypa1|paypai|micr0soft|micros0ft|rnicrosoft|app1e|g00gle|goog1e|amaz0n|faceb00k|netf1ix|1nstagram)/.test(host)) { s += 40; r.push("lookalike_domain"); }
+      if (sub && BRANDS.some((b) => sub.includes(b))) { s += 45; r.push("brand_subdomain"); }
       if (/(login|signin|verify|secure|account|update)/.test(host) && (host.includes("-") || SUSPICIOUS_TLDS.has(tld))) {
         s += 20; r.push("auth_lure");
       }
-      if (labels.length >= 4) { s += 20; r.push("many_subdomains"); }
+      if (labels.length - regLen >= 2) { s += 20; r.push("many_subdomains"); }
       if (host.split("-").length > 3) { s += 12; r.push("hyphenated"); }
       if (url.length > 90) { s += 12; r.push("very_long"); }
 
@@ -58,8 +65,14 @@
     return;
   }
 
-  function linkFrom(target) {
-    return target instanceof Element ? target.closest("a[href]") : null;
+  function linkFrom(evOrTarget) {
+    if (evOrTarget && typeof evOrTarget.composedPath === "function") {
+      for (const n of evOrTarget.composedPath()) {
+        if (n instanceof Element && n.matches("a[href]")) return n;
+      }
+      return null;
+    }
+    return evOrTarget instanceof Element ? evOrTarget.closest("a[href]") : null;
   }
 
   function ensure() {
@@ -100,9 +113,11 @@
     if (el) el.style.display = "none";
   }
 
-  document.addEventListener("mouseover", (ev) => { const a = linkFrom(ev.target); if (a) show(a, ev.clientX, ev.clientY); }, true);
-  document.addEventListener("mouseout", (ev) => { const a = linkFrom(ev.target); if (a && linkFrom(ev.relatedTarget) !== a) hide(); }, true);
+  document.addEventListener("mouseover", (ev) => { const a = linkFrom(ev); if (a) show(a, ev.clientX, ev.clientY); }, true);
+  document.addEventListener("mouseout", (ev) => { const a = linkFrom(ev); if (a && linkFrom(ev.relatedTarget) !== a) hide(); }, true);
   document.addEventListener("mousemove", (ev) => { const el = document.getElementById("pg-lite"); if (el && el.style.display !== "none") place(el, ev.clientX, ev.clientY); });
-  document.addEventListener("focusin", (ev) => { const a = linkFrom(ev.target); if (!a) return; const r = a.getBoundingClientRect(); show(a, r.left, r.bottom); }, true);
-  document.addEventListener("focusout", (ev) => { const a = linkFrom(ev.target); if (a && linkFrom(ev.relatedTarget) !== a) hide(); }, true);
+  document.addEventListener("focusin", (ev) => { const a = linkFrom(ev); if (!a) return; const r = a.getBoundingClientRect(); show(a, r.left, r.bottom); }, true);
+  document.addEventListener("focusout", (ev) => { const a = linkFrom(ev); if (a && linkFrom(ev.relatedTarget) !== a) hide(); }, true);
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hide(); }, true);
+  window.addEventListener("scroll", hide, true);
 })();

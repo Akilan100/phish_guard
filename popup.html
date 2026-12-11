@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard Lite</title>
+  <link rel="stylesheet" href="ui.css">
+  <script defer src="settings.js"></script>
+  <script defer src="psl.js"></script>
+  <script defer src="content.js"></script>
+  <script defer src="scanner.js"></script>
+  <script defer src="ai.js"></script>
+  <script defer src="popup.js"></script>
+  <script defer src="ai-popup.js"></script>
+</head>
+<body class="popup">
+  <header class="brand">
+    <img src="icons/icon48.png" width="34" height="34" alt="">
+    <div><h1>PhishGuard Lite</h1><p id="status" role="status">Loading preferences…</p></div>
+  </header>
+  <main>
+    <label class="field-label" for="mode">Protection mode</label>
+    <select id="mode" disabled><option value="monitor">Monitor</option><option value="balanced">Balanced</option><option value="strict">Strict</option></select>
+    <section>
+      <h2>Scan a URL</h2>
+      <form id="scanner">
+        <label for="url">URL or hostname</label>
+        <div class="row"><input id="url" type="text" autocomplete="off" spellcheck="false" maxlength="131072" required><button type="submit">Scan</button></div>
+      </form>
+      <p id="result-status" role="status"></p>
+      <article id="result" hidden>
+        <h3 id="risk"></h3>
+        <meter id="score-meter" min="0" max="100" aria-label="Heuristic risk score" value="0"></meter>
+        <p id="destination"></p><p id="domain"></p><p id="interpretation"></p><p id="limitation"></p><p id="threat-result"></p>
+        <ul id="evidence"></ul>
+        <p id="advice"></p>
+        <button id="explain-ai" type="button" disabled>Explain with AI</button>
+        <button id="cancel-ai" type="button" hidden>Cancel</button>
+        <p id="ai-status" role="status"></p><p id="ai-explanation"></p>
+      </article>
+    </section>
+    <section><h2>Local statistics</h2><p id="counts">No manual scans recorded.</p><p id="protection-counts"></p></section>
+    <section><h2>Threat intelligence</h2><p id="threat-version">Database unavailable.</p>
+      <p id="ai-availability">Offline explanations available.</p></section>
+  </main>
+  <footer><button id="settings" type="button">Settings</button><span id="version"></span></footer>
+</body>
+</html>

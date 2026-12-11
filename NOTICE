@@ -1,0 +1,5 @@
+PhishGuard Lite 2.0.0-rc.1
+
+The bundled Public Suffix List snapshot is derived from the Public Suffix List
+project (https://publicsuffix.org/), under Mozilla Public License 2.0. See LICENSE-PSL
+and the source snapshot identification at the top of psl.js.

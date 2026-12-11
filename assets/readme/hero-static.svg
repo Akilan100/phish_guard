@@ -1,30 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 440" width="1320" height="440" role="img" aria-label="PHISHGUARD LITE - Know before you click. Privacy-first browser security.">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#000000"/>
-      <stop offset="100%" stop-color="#060A0F"/>
-    </linearGradient>
-    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#059669" stop-opacity="0.04"/>
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="100%" stop-color="#0B0F14"/>
     </linearGradient>
     <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#34D399" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.9"/>
       <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
     </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
   </defs>
-  <rect width="1320" height="440" rx="18" fill="url(#bg)" stroke="#1F2937" stroke-width="2"/>
-  <circle cx="170" cy="220" r="148" fill="#10B981" fill-opacity="0.04"/>
-  <circle cx="170" cy="220" r="122" fill="none" stroke="#10B981" stroke-width="2" opacity="0.35"/>
-  <circle cx="170" cy="220" r="100" fill="#070B10" stroke="#1F2937" stroke-width="2"/>
-  <path d="M170 122 L243 152 V216 C243 266 212 304 170 322 C128 304 97 266 97 216 V152 Z"
-        fill="url(#shieldFill)" stroke="#10B981" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M140 222 L161 243 L202 198" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="65" y="218" width="210" height="3" rx="1.5" fill="url(#beamGrad)" opacity="0.8"/>
+  <rect width="1320" height="440" rx="16" fill="url(#bg)" stroke="#27272A" stroke-width="1.5"/>
+  <rect width="1320" height="440" rx="16" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- Left: Clean Typography -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif">
-    <text x="328" y="188" fill="#FFFFFF" font-size="90" font-weight="900" letter-spacing="0">PHISHGUARD <tspan fill="#10B981">LITE</tspan></text>
-    <text x="332" y="258" fill="#F3F4F6" font-size="38" font-weight="700">Know before you click.</text>
-    <text x="332" y="314" fill="#9CA3AF" font-size="26" font-weight="500">Privacy-first browser security.</text>
+    <rect x="56" y="66" width="272" height="30" rx="6" fill="#090D12" stroke="#27272A" stroke-width="1"/>
+    <circle cx="74" cy="81" r="4.5" fill="#10B981"/>
+    <text x="88" y="86" fill="#A1A1AA" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.8">MV3 · LOCAL ENGINE · v2.0</text>
+
+    <text x="56" y="198" fill="#FAFAFA" font-size="82" font-weight="900" letter-spacing="-1">PHISHGUARD</text>
+    <text x="56" y="266" fill="#10B981" font-size="54" font-weight="900" letter-spacing="2">LITE</text>
+    <text x="56" y="332" fill="#E4E4E7" font-size="32" font-weight="700">Know before you click.</text>
+    <text x="56" y="374" fill="#A1A1AA" font-size="22" font-weight="500">Privacy-first browser security.</text>
+  </g>
+
+  <!-- Right: Realistic Browser Link-Inspector Card -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif">
+    <rect x="780" y="62" width="492" height="316" rx="12" fill="#09090B" stroke="#27272A" stroke-width="1.5"/>
+    <!-- Window chrome -->
+    <line x1="780" y1="98" x2="1272" y2="98" stroke="#18181B" stroke-width="1.5"/>
+    <circle cx="802" cy="80" r="5" fill="#3F3F46"/>
+    <circle cx="818" cy="80" r="5" fill="#3F3F46"/>
+    <circle cx="834" cy="80" r="5" fill="#3F3F46"/>
+    <text x="856" y="85" fill="#71717A" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">link-inspector — local</text>
+
+    <!-- URL Bar -->
+    <rect x="800" y="116" width="452" height="42" rx="8" fill="#111114" stroke="#27272A" stroke-width="1"/>
+    <text x="816" y="142" fill="#A1A1AA" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">https://<tspan fill="#F87171" font-weight="700">paypa1-verify</tspan>.example/login</text>
+
+    <!-- Risk Pill -->
+    <rect x="800" y="176" width="178" height="32" rx="6" fill="#EF4444" fill-opacity="0.14" stroke="#EF4444" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="814" y="197" fill="#F87171" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HIGH RISK · 85/100</text>
+    <text x="994" y="197" fill="#71717A" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0.50 ms · offline</text>
+
+    <!-- Signal Rows -->
+    <rect x="800" y="224" width="452" height="56" rx="8" fill="#111114" stroke="#1F2937" stroke-width="1"/>
+    <text x="816" y="248" fill="#F4F4F5" font-size="16" font-weight="600">Brand lookalike hostname</text>
+    <text x="816" y="268" fill="#71717A" font-size="13">Detected known brand outside official domain</text>
+    <text x="1236" y="258" text-anchor="end" fill="#F87171" font-size="15" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+45</text>
+
+    <rect x="800" y="292" width="452" height="56" rx="8" fill="#111114" stroke="#1F2937" stroke-width="1"/>
+    <text x="816" y="316" fill="#F4F4F5" font-size="16" font-weight="600">Suspicious login path &amp; host</text>
+    <text x="816" y="336" fill="#71717A" font-size="13">Credential keywords on untrusted host</text>
+    <text x="1236" y="326" text-anchor="end" fill="#FBBF24" font-size="15" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">+40</text>
+
+    
   </g>
 </svg>

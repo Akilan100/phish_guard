@@ -1,5 +1,5 @@
 "use strict";
-importScripts("settings.js", "psl.js", "content.js", "threats.js", "threat-store.js", "navigation.js", "ai.js", "ai-service.js");
+importScripts("../core/settings.js", "../core/psl.js", "../content/content.js", "../core/threats.js", "threat-store.js", "navigation.js", "../ai/ai.js", "../ai/ai-service.js");
 
 const threatStore = pgThreatStore.create(pgThreats, PhishGuardEngine, chrome.storage.local);
 const alarmName = "phishguard-threat-updates";
@@ -93,7 +93,7 @@ async function issueNavigation(request, sender) {
     url: !choice.verified && destination && !destination.search ? destination.href : null,
   });
   await increment(choice.verified ? "verifiedLinkWarnings" : "heuristicConfirmations");
-  await chrome.tabs.update(sender.tab.id, { url: chrome.runtime.getURL("warning.html") + "#" + handle });
+  await chrome.tabs.update(sender.tab.id, { url: chrome.runtime.getURL("src/ui/warning.html") + "#" + handle });
   return { action: choice.action, handled: true };
 }
 
@@ -174,9 +174,9 @@ async function message(request, sender) {
 }
 chrome.runtime.onMessage.addListener((request, sender, respond) => {
   if (sender.id !== chrome.runtime.id || !request || typeof request.type !== "string") return false;
-  const options = sender.url === chrome.runtime.getURL("options.html");
-  const popup = sender.url === chrome.runtime.getURL("popup.html");
-  const warningPage = typeof sender.url === "string" && sender.url.split("#")[0] === chrome.runtime.getURL("warning.html");
+  const options = sender.url === chrome.runtime.getURL("src/ui/options.html");
+  const popup = sender.url === chrome.runtime.getURL("src/ui/popup.html");
+  const warningPage = typeof sender.url === "string" && sender.url.split("#")[0] === chrome.runtime.getURL("src/ui/warning.html");
   const content = sender.tab && sender.frameId === 0 && /^https?:/.test(sender.url || "");
   if ((options || popup) && request.type.startsWith("ai-")) {
     let task;

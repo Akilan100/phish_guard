@@ -15,13 +15,13 @@
         "<all_urls>"
       ],
       "js": [
-        "settings.js",
-        "threats.js",
-        "psl.js",
-        "content.js"
+        "src/core/settings.js",
+        "src/core/threats.js",
+        "src/core/psl.js",
+        "src/content/content.js"
       ],
       "css": [
-        "content.css"
+        "src/content/content.css"
       ],
       "run_at": "document_idle"
     }
@@ -32,15 +32,15 @@
     "declarativeNetRequest"
   ],
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "src/ui/popup.html",
     "default_title": "PhishGuard Lite"
   },
   "options_ui": {
-    "page": "options.html",
+    "page": "src/ui/options.html",
     "open_in_tab": true
   },
   "background": {
-    "service_worker": "worker.js"
+    "service_worker": "src/background/worker.js"
   },
   "optional_host_permissions": [
     "https://*/*",

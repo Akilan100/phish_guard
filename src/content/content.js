@@ -1,7 +1,7 @@
 (() => {
   const suffixes = typeof module === "undefined"
     ? { icann: pgIcannSuffixes, privateRules: pgPrivateSuffixes }
-    : require("./psl.js");
+    : require("../core/psl.js");
   function registrableDomain(host) {
     if (typeof host !== "string" || !host || host.length > 254 || /[\s/@?#\\:]/.test(host)) return null;
     if (/[^\x00-\x7f]/.test(host)) {

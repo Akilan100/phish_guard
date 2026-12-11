@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { score, isIP } = require("./content.js");
+const { score, isIP } = require("../src/content/content.js");
 
 // Tunnel boundary & modern hosts
 assert.ok(score("https://foo.ngrok-free.app/login").r.includes("tunnel_host"));
@@ -39,9 +39,11 @@ class MockElement {
     this.tagName = tag;
     this.href = href || "";
     this.style = {};
+    this.isConnected = true;
     this.children = { "pg-lite": null };
     this._parts = { ".title": { textContent: "" }, ".sub": { textContent: "" }, ".u": { textContent: "" } };
   }
+  attachShadow() { return { append: (...nodes) => { nodes.forEach(n => { if (n.className) this._parts["." + n.className] = n; }); } }; }
   matches(sel) { return sel === "a[href]" && this.tagName === "A" && Boolean(this.href); }
   closest(sel) { return this.matches(sel) ? this : null; }
   querySelector(sel) { return this._parts[sel] || null; }
@@ -59,8 +61,12 @@ const mockWin = {
   innerWidth: 1024, innerHeight: 768,
   addEventListener(type, fn) { (listeners["win:" + type] ||= []).push(fn); },
 };
-vm.runInNewContext(fs.readFileSync(require.resolve("./content.js"), "utf8"), {
+const { icann: pgIcannSuffixes, privateRules: pgPrivateSuffixes } = require("../src/core/psl.js");
+const pgSettings = require("../src/core/settings.js");
+vm.runInNewContext(fs.readFileSync(require.resolve("../src/content/content.js"), "utf8"), {
   document: mockDoc, window: mockWin, Element: MockElement, URL, Set, Math, Number,
+  CSSStyleSheet: class { replaceSync() {} },
+  pgIcannSuffixes, pgPrivateSuffixes, pgSettings,
 });
 const shadowLink = new MockElement("A", "https://paypal.com.evil.com/login");
 listeners.mouseover[0]({ composedPath: () => [shadowLink], clientX: 50, clientY: 60 });

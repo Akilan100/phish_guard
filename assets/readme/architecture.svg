@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="1100" height="540" role="img" aria-label="PhishGuard Lite System Architecture">
+  <rect width="1100" height="540" rx="14" fill="#07090D" stroke="#1F2937" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="32" y="38" fill="#F9FAFB" font-size="18" font-weight="700">PhishGuard Lite — System Architecture &amp; Trust Boundaries</text>
+    <text x="32" y="58" fill="#9CA3AF" font-size="12.5">All core URL inspection, PSL resolution, and policy decisions execute locally inside the browser.</text>
+
+    <rect x="28" y="80" width="320" height="210" rx="10" fill="#0D1117" stroke="#1F2937" stroke-width="1.5"/>
+    <text x="44" y="104" fill="#10B981" font-size="11" font-weight="700" letter-spacing="1">CONTENT SCRIPT (ISOLATED WORLD)</text>
+    <rect x="44" y="118" width="288" height="46" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="58" y="138" fill="#F3F4F6" font-size="13" font-weight="600">Link &amp; Focus Observer</text>
+    <text x="58" y="155" fill="#9CA3AF" font-size="11">Hover, Tab focus, Escape, Scroll, composedPath()</text>
+
+    <rect x="44" y="174" width="288" height="46" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="58" y="194" fill="#F3F4F6" font-size="13" font-weight="600">Shadow DOM Tooltip (#pg-lite)</text>
+    <text x="58" y="211" fill="#9CA3AF" font-size="11">Text-only rendering, canonical host, CSS isolation</text>
+
+    <rect x="44" y="230" width="288" height="44" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="58" y="249" fill="#F3F4F6" font-size="13" font-weight="600">Same-Tab Activation Guard</text>
+    <text x="58" y="266" fill="#9CA3AF" font-size="11">Unmodified click check &amp; Strict confirmation</text>
+
+    <rect x="390" y="80" width="320" height="210" rx="10" fill="#0D1117" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="406" y="104" fill="#10B981" font-size="11" font-weight="700" letter-spacing="1">SHARED DETERMINISTIC CORE (OFFLINE)</text>
+    <rect x="406" y="118" width="288" height="46" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="420" y="138" fill="#F3F4F6" font-size="13" font-weight="600">URL Engine &amp; PSL (content.js + psl.js)</text>
+    <text x="420" y="155" fill="#9CA3AF" font-size="11">32 signals, group caps, deterministic score (0–100)</text>
+
+    <rect x="406" y="174" width="288" height="46" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="420" y="194" fill="#F3F4F6" font-size="13" font-weight="600">Policy &amp; Scanner (settings.js, scanner.js)</text>
+    <text x="420" y="211" fill="#9CA3AF" font-size="11">Monitor / Balanced / Strict, exceptions, normalization</text>
+
+    <rect x="406" y="230" width="288" height="44" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="420" y="249" fill="#F3F4F6" font-size="13" font-weight="600">Threat Matcher (threats.js)</text>
+    <text x="420" y="266" fill="#9CA3AF" font-size="11">Exact URL, hostname, registrable domain &amp; path scope</text>
+
+    <rect x="752" y="80" width="320" height="210" rx="10" fill="#0D1117" stroke="#1F2937" stroke-width="1.5"/>
+    <text x="768" y="104" fill="#34D399" font-size="11" font-weight="700" letter-spacing="1">EXTENSION PAGES (ISOLATED ORIGIN)</text>
+    <rect x="768" y="118" width="288" height="46" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="782" y="138" fill="#F3F4F6" font-size="13" font-weight="600">Popup &amp; Manual Scanner (popup.html/js)</text>
+    <text x="782" y="155" fill="#9CA3AF" font-size="11">Mode switch, local stats, evidence breakdown</text>
+
+    <rect x="768" y="174" width="288" height="46" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="782" y="194" fill="#F3F4F6" font-size="13" font-weight="600">Settings &amp; Trust UI (options.html/js)</text>
+    <text x="782" y="211" fill="#9CA3AF" font-size="11">Preferences, exceptions, JWK trust, AI config, reset</text>
+
+    <rect x="768" y="230" width="288" height="44" rx="7" fill="#111820" stroke="#EF4444" stroke-opacity="0.55"/>
+    <text x="782" y="249" fill="#FCA5A5" font-size="13" font-weight="600">Warning Interstitial (warning.html/js)</text>
+    <text x="782" y="266" fill="#9CA3AF" font-size="11">Tab-bound volatile ref; verified blocks have no override</text>
+
+    <rect x="28" y="322" width="682" height="190" rx="10" fill="#0D1117" stroke="#1F2937" stroke-width="1.5"/>
+    <text x="44" y="346" fill="#F59E0B" font-size="11" font-weight="700" letter-spacing="1">MV3 BACKGROUND SERVICE WORKER (worker.js · threat-store.js · navigation.js · ai-service.js)</text>
+    <rect x="44" y="362" width="206" height="130" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="58" y="384" fill="#F3F4F6" font-size="13" font-weight="600">Signed Threat Store</text>
+    <text x="58" y="404" fill="#9CA3AF" font-size="11">ECDSA P-256 JWK verify</text>
+    <text x="58" y="420" fill="#9CA3AF" font-size="11">SHA-256 manifest digest</text>
+    <text x="58" y="436" fill="#9CA3AF" font-size="11">Rollback &amp; LKG recovery</text>
+    <text x="58" y="452" fill="#9CA3AF" font-size="11">chrome.storage.local</text>
+
+    <rect x="266" y="362" width="206" height="130" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="280" y="384" fill="#F3F4F6" font-size="13" font-weight="600">DNR Rule Sync</text>
+    <text x="280" y="404" fill="#9CA3AF" font-size="11">declarativeNetRequest</text>
+    <text x="280" y="420" fill="#9CA3AF" font-size="11">Main-frame session rules</text>
+    <text x="280" y="436" fill="#9CA3AF" font-size="11">Verified entries only</text>
+    <text x="280" y="452" fill="#9CA3AF" font-size="11">Expiry alarm cleanup</text>
+
+    <rect x="488" y="362" width="206" height="130" rx="7" fill="#111820" stroke="#26303D"/>
+    <text x="502" y="384" fill="#F3F4F6" font-size="13" font-weight="600">AI Service &amp; Broker</text>
+    <text x="502" y="404" fill="#9CA3AF" font-size="11">Minimized payload only</text>
+    <text x="502" y="420" fill="#9CA3AF" font-size="11">No URLs or hostnames</text>
+    <text x="502" y="436" fill="#9CA3AF" font-size="11">Returns &lt;=2 signal IDs</text>
+    <text x="502" y="452" fill="#9CA3AF" font-size="11">Session-only API token</text>
+
+    <rect x="752" y="322" width="320" height="190" rx="10" fill="#0B0D11" stroke="#374151" stroke-dasharray="6 4" stroke-width="1.5"/>
+    <text x="768" y="346" fill="#9CA3AF" font-size="11" font-weight="700" letter-spacing="1">OPTIONAL EXTERNAL (DISABLED BY DEFAULT)</text>
+    <rect x="768" y="362" width="288" height="58" rx="7" fill="#11161D" stroke="#26303D"/>
+    <text x="782" y="384" fill="#E5E7EB" font-size="13" font-weight="600">Signed HTTPS Threat Publisher</text>
+    <text x="782" y="402" fill="#9CA3AF" font-size="11">Explicit origin grant · GET without scan data</text>
+
+    <rect x="768" y="434" width="288" height="58" rx="7" fill="#11161D" stroke="#26303D"/>
+    <text x="782" y="456" fill="#E5E7EB" font-size="13" font-weight="600">Optional AI Endpoint / Chrome AI</text>
+    <text x="782" y="474" fill="#9CA3AF" font-size="11">Explicit click + consent · Cannot alter scores</text>
+
+    <g stroke="#10B981" stroke-width="1.8" fill="none">
+      <path d="M 348 185 L 390 185"/>
+      <path d="M 710 185 L 752 185"/>
+      <path d="M 550 290 L 550 322"/>
+      <path d="M 710 420 L 752 420" stroke="#6B7280" stroke-dasharray="4 3"/>
+    </g>
+  </g>
+</svg>

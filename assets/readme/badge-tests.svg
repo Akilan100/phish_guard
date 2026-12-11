@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="199" height="24" viewBox="0 0 199 24" role="img" aria-label="Tests: 314+5+Legacy Pass">
-  <rect width="199" height="24" rx="5" fill="#0B0F14" stroke="#1F2937" stroke-width="1"/>
-  <path d="M62 0.5 H194 A4.5 4.5 0 0 1 198.5 5 V19 A4.5 4.5 0 0 1 194 23.5 H62 Z" fill="#10B981" fill-opacity="0.16"/>
-  <line x1="62" y1="0" x2="62" y2="24" stroke="#1F2937" stroke-width="1"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" text-anchor="middle">
-    <text x="31.0" y="16" fill="#9CA3AF">Tests</text>
-    <text x="130.5" y="16" fill="#10B981">314+5+Legacy Pass</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="34" viewBox="0 0 206 34" role="img" aria-label="Tests: 314+ Verified">
+  <rect width="206" height="34" rx="8" fill="#05070A" stroke="#1F2937" stroke-width="1.5"/>
+  <path d="M78 1 H199 A6 6 0 0 1 205 7 V27 A6 6 0 0 1 199 33 H78 Z" fill="#10B981" fill-opacity="0.16"/>
+  <line x1="78" y1="0" x2="78" y2="34" stroke="#1F2937" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">
+    <text x="39.0" y="22" fill="#9CA3AF">Tests</text>
+    <text x="142.0" y="22" fill="#10B981">314+ Verified</text>
   </g>
 </svg>

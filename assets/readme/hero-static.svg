@@ -1,61 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="PhishGuard Lite - Detect. Explain. Protect.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 440" width="1320" height="440" role="img" aria-label="PHISHGUARD LITE - Know before you click. Privacy-first browser security.">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#000000"/>
-      <stop offset="60%" stop-color="#07090D"/>
-      <stop offset="100%" stop-color="#0C1117"/>
+      <stop offset="100%" stop-color="#060A0F"/>
     </linearGradient>
-    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#059669" stop-opacity="0.04"/>
     </linearGradient>
-    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
       <stop offset="50%" stop-color="#34D399" stop-opacity="1"/>
       <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#161D26" stroke-width="1"/>
-    </pattern>
   </defs>
-  <rect width="1200" height="280" rx="14" fill="url(#bgGrad)" stroke="#1F2937" stroke-width="1.5"/>
-  <rect width="1200" height="280" rx="14" fill="url(#grid)" opacity="0.55"/>
-
-  <g stroke="#1F2937" stroke-width="1.2" fill="none">
-    <path d="M 250 140 L 340 140" stroke="#10B981" stroke-opacity="0.35"/>
-    <path d="M 860 64 L 1120 64 M 920 216 L 1140 216"/>
-    <circle cx="1120" cy="64" r="3" fill="#10B981" stroke="none"/>
-    <circle cx="1140" cy="216" r="3" fill="#374151" stroke="none"/>
-  </g>
-
-  <circle cx="180" cy="140" r="78" fill="none" stroke="#10B981" stroke-width="1.2" opacity="0.3"/>
-  <circle cx="180" cy="140" r="62" fill="#0B0F14" stroke="#1F2937" stroke-width="1.5"/>
-  <path d="M180 86 L222 104 V140 C222 169 204 191 180 202 C156 191 138 169 138 140 V104 Z"
-        fill="url(#shieldGrad)" stroke="#10B981" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M164 142 L175 153 L197 128" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="108" y="138" width="144" height="2" rx="1" fill="url(#scanGrad)" opacity="0.75"/>
-
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">
-    <rect x="352" y="52" width="198" height="24" rx="12" fill="#0D1F18" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
-    <circle cx="368" cy="64" r="3.5" fill="#10B981"/>
-    <text x="380" y="68.5" fill="#34D399" font-size="11" font-weight="600" letter-spacing="1.2">MANIFEST V3 · v2.0.0-rc.1</text>
-
-    <text x="352" y="122" fill="#F9FAFB" font-size="48" font-weight="800" letter-spacing="-0.8">PhishGuard <tspan fill="#10B981">Lite</tspan></text>
-    <text x="352" y="160" fill="#E5E7EB" font-size="18" font-weight="700" letter-spacing="3.4">DETECT. <tspan fill="#F59E0B">EXPLAIN.</tspan> <tspan fill="#10B981">PROTECT.</tspan></text>
-    <text x="352" y="194" fill="#9CA3AF" font-size="15" font-weight="400">Privacy-first local phishing detection, PSL domain analysis, and verified threat blocking.</text>
-
-    <g transform="translate(352, 218)" font-size="11.5" font-weight="600">
-      <rect x="0" y="0" width="124" height="26" rx="6" fill="#11161D" stroke="#1F2937"/>
-      <circle cx="14" cy="13" r="3.5" fill="#10B981"/>
-      <text x="25" y="17" fill="#D1D5DB">Zero-Dep Core</text>
-
-      <rect x="136" y="0" width="156" height="26" rx="6" fill="#11161D" stroke="#1F2937"/>
-      <circle cx="150" cy="13" r="3.5" fill="#F59E0B"/>
-      <text x="161" y="17" fill="#D1D5DB">Explainable Scoring</text>
-
-      <rect x="304" y="0" width="176" height="26" rx="6" fill="#11161D" stroke="#1F2937"/>
-      <circle cx="318" cy="13" r="3.5" fill="#EF4444"/>
-      <text x="329" y="17" fill="#D1D5DB">Signed Threat Blocking</text>
-    </g>
+  <rect width="1320" height="440" rx="18" fill="url(#bg)" stroke="#1F2937" stroke-width="2"/>
+  <circle cx="170" cy="220" r="148" fill="#10B981" fill-opacity="0.04"/>
+  <circle cx="170" cy="220" r="122" fill="none" stroke="#10B981" stroke-width="2" opacity="0.35"/>
+  <circle cx="170" cy="220" r="100" fill="#070B10" stroke="#1F2937" stroke-width="2"/>
+  <path d="M170 122 L243 152 V216 C243 266 212 304 170 322 C128 304 97 266 97 216 V152 Z"
+        fill="url(#shieldFill)" stroke="#10B981" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M140 222 L161 243 L202 198" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="65" y="218" width="210" height="3" rx="1.5" fill="url(#beamGrad)" opacity="0.8"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif">
+    <text x="328" y="188" fill="#FFFFFF" font-size="90" font-weight="900" letter-spacing="0">PHISHGUARD <tspan fill="#10B981">LITE</tspan></text>
+    <text x="332" y="258" fill="#F3F4F6" font-size="38" font-weight="700">Know before you click.</text>
+    <text x="332" y="314" fill="#9CA3AF" font-size="26" font-weight="500">Privacy-first browser security.</text>
   </g>
 </svg>

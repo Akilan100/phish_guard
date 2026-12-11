@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 395" width="1100" height="395" role="img" aria-label="Scoring Latency and Throughput Benchmark Chart">
+  <rect width="1100" height="395" rx="14" fill="#07090D" stroke="#1F2937" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="28" y="36" fill="#F9FAFB" font-size="16" font-weight="700">Scoring Latency &amp; Throughput — Node v26.12.1, Linux x86-64 (40,160 calls)</text>
+    <text x="28" y="56" fill="#9CA3AF" font-size="12">Lower latency is better. Packaged Chrome hover-to-DOM median/p95: 0.50 / 0.60 ms.</text>
+    <g transform="translate(28, 70)" font-size="11.5" fill="#D1D5DB">
+      <rect width="12" height="6" y="3" rx="2" fill="#EF4444"/><text x="18" y="10">P99 (µs)</text>
+      <rect x="102" width="12" height="6" y="3" rx="2" fill="#F59E0B"/><text x="120" y="10">P95 (µs)</text>
+      <rect x="204" width="12" height="6" y="3" rx="2" fill="#10B981"/><text x="222" y="10">Median (µs)</text>
+    </g>
+    
+    <text x="28" y="114" fill="#D1D5DB" font-size="12.5" font-weight="500">Original</text>
+    <rect x="210" y="98" width="540" height="26" rx="4" fill="#0D1117" stroke="#1F2937"/>
+    <rect x="210" y="100" width="42.9" height="6" rx="2" fill="#EF4444"/>
+    <rect x="210" y="108" width="30.6" height="6" rx="2" fill="#F59E0B"/>
+    <rect x="210" y="116" width="17.7" height="6" rx="2" fill="#10B981"/>
+    <text x="766" y="115" fill="#E5E7EB" font-size="11.5" font-family="ui-monospace, monospace"> 1.64 /  2.83 /  3.97 µs · 501,770/s</text>
+    <text x="28" y="160" fill="#D1D5DB" font-size="12.5" font-weight="500">Step 01</text>
+    <rect x="210" y="144" width="540" height="26" rx="4" fill="#0D1117" stroke="#1F2937"/>
+    <rect x="210" y="146" width="431.6" height="6" rx="2" fill="#EF4444"/>
+    <rect x="210" y="154" width="262.4" height="6" rx="2" fill="#F59E0B"/>
+    <rect x="210" y="162" width="149.6" height="6" rx="2" fill="#10B981"/>
+    <text x="766" y="161" fill="#E5E7EB" font-size="11.5" font-family="ui-monospace, monospace">13.85 / 24.30 / 39.96 µs · 66,667/s</text>
+    <text x="28" y="206" fill="#D1D5DB" font-size="12.5" font-weight="500">Step 02B</text>
+    <rect x="210" y="190" width="540" height="26" rx="4" fill="#0D1117" stroke="#1F2937"/>
+    <rect x="210" y="192" width="467.3" height="6" rx="2" fill="#EF4444"/>
+    <rect x="210" y="200" width="283.9" height="6" rx="2" fill="#F59E0B"/>
+    <rect x="210" y="208" width="162.8" height="6" rx="2" fill="#10B981"/>
+    <text x="766" y="207" fill="#E5E7EB" font-size="11.5" font-family="ui-monospace, monospace">15.07 / 26.29 / 43.27 µs · 59,586/s</text>
+    <text x="28" y="252" fill="#D1D5DB" font-size="12.5" font-weight="500">Step 04</text>
+    <rect x="210" y="236" width="540" height="26" rx="4" fill="#0D1117" stroke="#1F2937"/>
+    <rect x="210" y="238" width="504.3" height="6" rx="2" fill="#EF4444"/>
+    <rect x="210" y="246" width="292.5" height="6" rx="2" fill="#F59E0B"/>
+    <rect x="210" y="254" width="166.0" height="6" rx="2" fill="#10B981"/>
+    <text x="766" y="253" fill="#E5E7EB" font-size="11.5" font-family="ui-monospace, monospace">15.37 / 27.08 / 46.69 µs · 57,599/s</text>
+    <text x="28" y="298" fill="#D1D5DB" font-size="12.5" font-weight="500">Step 06</text>
+    <rect x="210" y="282" width="540" height="26" rx="4" fill="#0D1117" stroke="#1F2937"/>
+    <rect x="210" y="284" width="298.9" height="6" rx="2" fill="#EF4444"/>
+    <rect x="210" y="292" width="184.0" height="6" rx="2" fill="#F59E0B"/>
+    <rect x="210" y="300" width="102.7" height="6" rx="2" fill="#10B981"/>
+    <text x="766" y="299" fill="#E5E7EB" font-size="11.5" font-family="ui-monospace, monospace"> 9.51 / 17.04 / 27.68 µs · 93,241/s</text>
+    <text x="28" y="344" fill="#34D399" font-size="12.5" font-weight="700">Release (2.0.0-rc.1)</text>
+    <rect x="210" y="328" width="540" height="26" rx="4" fill="#0D1117" stroke="#1F2937"/>
+    <rect x="210" y="330" width="307.9" height="6" rx="2" fill="#EF4444"/>
+    <rect x="210" y="338" width="202.1" height="6" rx="2" fill="#F59E0B"/>
+    <rect x="210" y="346" width="106.3" height="6" rx="2" fill="#10B981"/>
+    <text x="766" y="345" fill="#E5E7EB" font-size="11.5" font-family="ui-monospace, monospace"> 9.84 / 18.71 / 28.51 µs · 88,666/s</text>
+    <text x="28" y="378" fill="#6B7280" font-size="11">Source: FINAL-PERFORMANCE-REPORT.md · Release maintains &lt;10 µs median scoring with full PSL + 32-signal explainability.</text>
+  </g>
+</svg>

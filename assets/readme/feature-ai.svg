@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180" role="img" aria-label="AI Explanations: Optional summaries of risk signals.">
-  <rect width="560" height="180" rx="16" fill="#05070A" stroke="#1F2937" stroke-width="2"/>
-  <circle cx="60" cy="90" r="40" fill="#F59E0B" fill-opacity="0.1"/>
-  <path d="M60 60 L67 83 L90 90 L67 97 L60 120 L53 97 L30 90 L53 83 Z" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 168" width="560" height="168" role="img" aria-label="AI Explanations: Optional plain-English summaries.">
+  <rect width="560" height="168" rx="12" fill="#09090B" stroke="#27272A" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif">
-    <text x="122" y="82" fill="#FFFFFF" font-size="28" font-weight="800">AI Explanations</text>
-    <text x="122" y="122" fill="#9CA3AF" font-size="20" font-weight="500">Optional summaries of risk signals.</text>
+    <text x="28" y="74" fill="#FAFAFA" font-size="24" font-weight="800">AI Explanations</text>
+    <text x="28" y="108" fill="#A1A1AA" font-size="16" font-weight="500">Optional plain-English summaries.</text>
+    <rect x="356" y="52" width="176" height="64" rx="8" fill="#111114" stroke="#27272A" stroke-width="1"/><text x="370" y="78" fill="#FBBF24" font-size="12" font-weight="700" font-family="ui-monospace, monospace">AI SUMMARY (OPT)</text><text x="370" y="100" fill="#D4D4D8" font-size="12">Lookalike domain</text>
   </g>
 </svg>

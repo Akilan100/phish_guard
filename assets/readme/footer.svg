@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="1200" height="110" role="img" aria-label="PhishGuard Lite Footer">
-  <rect width="1200" height="110" rx="12" fill="#05070A" stroke="#1F2937" stroke-width="1.2"/>
-  <line x1="0" y1="2" x2="1200" y2="2" stroke="#10B981" stroke-opacity="0.6" stroke-width="2"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle">
-    <text x="600" y="48" fill="#F9FAFB" font-size="18" font-weight="700">PhishGuard <tspan fill="#10B981">Lite</tspan> · v2.0.0-rc.1</text>
-    <text x="600" y="74" fill="#9CA3AF" font-size="12.5">Local-first link risk inspection · Signed threat intelligence · Evidence-constrained optional AI</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="PhishGuard Lite v2.0.0-rc.1">
+  <rect width="1200" height="120" rx="16" fill="#05070A" stroke="#1F2937" stroke-width="2"/>
+  <line x1="0" y1="3" x2="1200" y2="3" stroke="#10B981" stroke-width="3"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" text-anchor="middle">
+    <text x="600" y="56" fill="#FFFFFF" font-size="26" font-weight="800">PHISHGUARD <tspan fill="#10B981">LITE</tspan> · v2.0.0-rc.1</text>
+    <text x="600" y="88" fill="#9CA3AF" font-size="17" font-weight="500">Know before you click. Privacy-first browser security.</text>
   </g>
 </svg>

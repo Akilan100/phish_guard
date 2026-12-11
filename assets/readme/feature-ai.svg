@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180" role="img" aria-label="AI Explanations: Optional summaries of risk signals.">
+  <rect width="560" height="180" rx="16" fill="#05070A" stroke="#1F2937" stroke-width="2"/>
+  <circle cx="60" cy="90" r="40" fill="#F59E0B" fill-opacity="0.1"/>
+  <path d="M60 60 L67 83 L90 90 L67 97 L60 120 L53 97 L30 90 L53 83 Z" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linejoin="round"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif">
+    <text x="122" y="82" fill="#FFFFFF" font-size="28" font-weight="800">AI Explanations</text>
+    <text x="122" y="122" fill="#9CA3AF" font-size="20" font-weight="500">Optional summaries of risk signals.</text>
+  </g>
+</svg>

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="166" height="24" viewBox="0 0 166 24" role="img" aria-label="Runtime Deps: Zero">
-  <rect width="166" height="24" rx="5" fill="#0B0F14" stroke="#1F2937" stroke-width="1"/>
-  <path d="M102 0.5 H161 A4.5 4.5 0 0 1 165.5 5 V19 A4.5 4.5 0 0 1 161 23.5 H102 Z" fill="#10B981" fill-opacity="0.16"/>
-  <line x1="102" y1="0" x2="102" y2="24" stroke="#1F2937" stroke-width="1"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" text-anchor="middle">
-    <text x="51.0" y="16" fill="#9CA3AF">Runtime Deps</text>
-    <text x="134.0" y="16" fill="#10B981">Zero</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="34" viewBox="0 0 204 34" role="img" aria-label="Runtime Deps: Zero">
+  <rect width="204" height="34" rx="8" fill="#05070A" stroke="#1F2937" stroke-width="1.5"/>
+  <path d="M120 1 H197 A6 6 0 0 1 203 7 V27 A6 6 0 0 1 197 33 H120 Z" fill="#10B981" fill-opacity="0.16"/>
+  <line x1="120" y1="0" x2="120" y2="34" stroke="#1F2937" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">
+    <text x="60.0" y="22" fill="#9CA3AF">Runtime Deps</text>
+    <text x="162.0" y="22" fill="#10B981">Zero</text>
   </g>
 </svg>

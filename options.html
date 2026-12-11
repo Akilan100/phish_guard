@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard Lite settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <script defer src="settings.js"></script>
+  <script defer src="options.js"></script>
+  <script defer src="threats.js"></script>
+  <script defer src="threat-ui.js"></script>
+  <script defer src="ai.js"></script>
+  <script defer src="ai-options.js"></script>
+</head>
+<body class="options">
+  <header class="brand"><img src="icons/icon48.png" width="34" height="34" alt=""><h1>PhishGuard Lite settings</h1></header>
+  <main>
+    <form id="preferences">
+      <fieldset disabled>
+        <legend>General</legend>
+        <label><input type="checkbox" name="enabled"> Enable link protection</label>
+        </fieldset>
+      <fieldset disabled><legend>Detection</legend>
+        <label><input type="checkbox" name="hover"> Analyze hovered links</label>
+        <label><input type="checkbox" name="keyboard"> Analyze keyboard-focused links</label>
+        <label><input type="checkbox" name="contextual"> Compare visible link labels with their destinations</label>
+        </fieldset>
+      <fieldset disabled><legend>Protection</legend>
+        <label>Protection mode <select name="mode"><option value="monitor">Monitor</option><option value="balanced">Balanced</option><option value="strict">Strict</option></select></label>
+        <label>Warning sensitivity <select name="sensitivity"><option value="reduced">Reduced</option><option value="standard">Standard</option><option value="increased">Increased</option></select></label>
+        <label>Badge display <select name="display"><option value="all">All analyzed links</option><option value="warnings">Warnings only</option></select></label>
+        </fieldset>
+      <fieldset disabled><legend>Appearance</legend>
+        <label>Theme <select name="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <button type="submit">Save preferences</button>
+      </fieldset>
+    </form>
+    <section>
+      <h2>Temporary site exceptions</h2>
+      <p>An exception hides the hover and focus badge for the exact destination hostname. The manual scanner remains available.</p>
+      <form id="exception">
+        <label for="host">Exact hostname</label>
+        <div class="row"><input id="host" type="text" maxlength="254" autocomplete="off" placeholder="example.com" required>
+        <label>Expires after <select id="duration"><option value="1">1 hour</option><option value="24">24 hours</option><option value="168">7 days</option></select></label>
+        <button type="submit">Add</button></div>
+      </form>
+      <ul id="exceptions"></ul>
+    </section>
+    <section>
+      <h2>Threat intelligence</h2>
+      <p id="threat-status" role="status">Loading update status…</p>
+      <form id="update-config">
+        <label>Mode <select id="update-mode"><option value="offline">Offline</option><option value="manual">Manual download</option><option value="automatic">Automatic updates</option></select></label>
+        <label>Interval <select id="update-interval"><option value="60">1 hour</option><option value="360">6 hours</option><option value="1440">24 hours</option></select></label>
+        <label>Trusted public JWK <input id="update-key" type="text" maxlength="500" autocomplete="off"></label>
+        <label>HTTPS endpoint <input id="update-endpoint" type="url" maxlength="512" autocomplete="off"></label>
+        <p>Verify the signing key with your publisher. Downloads contact only the configured origin and contain no scan activity.</p>
+        <button type="submit">Save update settings</button>
+      </form>
+      <p><label>Import a signed package <input id="update-file" type="file" accept="application/json,.json"></label></p>
+      <button id="download-update" type="button" disabled>Check for update</button>
+      <button id="reset-update" type="button">Remove database and update trust</button>
+      <p id="update-message" role="status"></p>
+    </section>
+    <section>
+      <h2>AI explanations</h2>
+      <p>Offline explanations are always available. An optional provider receives only the score and selected evidence identifiers when requested.</p>
+      <form id="ai-config">
+        <label>Provider <select id="ai-provider"><option value="deterministic">Offline explanations</option><option value="browser">Chrome on-device model</option><option value="local">Local inference server</option><option value="external">External HTTPS provider</option></select></label>
+        <label>Chat completions endpoint <input id="ai-endpoint" type="url" maxlength="512" autocomplete="off"></label>
+        <label>Model <input id="ai-model" type="text" maxlength="120" autocomplete="off"></label>
+        <label>Session API token <input id="ai-token" type="password" maxlength="512" autocomplete="off"></label>
+        <p>Tokens expire at browser restart. Use a test or restricted-purpose token where possible.</p>
+        <label><input id="ai-consent" type="checkbox"> Allow this external provider to receive minimized evidence on request</label>
+        <button type="submit">Save AI settings</button>
+        <button id="ai-clear" type="button">Remove session token</button>
+      </form>
+      <p id="ai-config-status" role="status"></p>
+    </section>
+    <section><h2>Privacy</h2><p>Preferences, temporary exceptions, and manual scan totals are stored locally. Scan destinations stay in the scanner while it is open.</p>
+    <button id="reset" type="button">Reset all extension data</button></section>
+    <section><h2>About</h2><p id="settings-version"></p></section>
+    <p id="settings-status" role="status"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard Lite warning</title>
+  <link rel="stylesheet" href="ui.css">
+  <script defer src="warning.js"></script>
+</head>
+<body class="warning">
+<main>
+  <header class="brand"><img src="icons/icon48.png" width="40" height="40" alt=""><h1>Navigation warning</h1></header>
+  <section aria-labelledby="warning-heading">
+    <h2 id="warning-heading">Destination details unavailable</h2>
+    <p id="warning-host"></p>
+    <p id="warning-reason">Open the intended website from a trusted address.</p>
+    <p id="warning-status" role="status">Verification status unavailable.</p>
+    <button id="return" type="button">Return to safety</button>
+    <button id="continue" type="button" hidden>Continue to this destination</button>
+    <details><summary>Advanced information</summary><p id="warning-details">This page has no active navigation request.</p></details>
+  </section>
+</main>
+</body>
+</html>
